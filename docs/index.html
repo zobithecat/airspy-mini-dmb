@@ -122,8 +122,8 @@
 
 <h2>주요 발견 / 기여 (영문권 첫 공개)</h2>
 <ul class="findings">
-  <li>한국 <strong>K-block raster</strong>: 6 MHz VHF TV 채널 ÷ 3 = 1.728 MHz 간격
-    (ETSI 표준 1.712 MHz 와 다름). <code>eti-cmdline</code> band-handler 패치 필요.</li>
+  <li>한국 <strong>K-block raster</strong>: 6 MHz VHF TV 채널 하나에 블록 세 개(A/B/C)를 1.728 MHz 간격으로 배치
+    (유럽 배치는 7 MHz 채널에 네 개, 1.712 MHz 간격). <code>eti-cmdline</code> 채널 표에 한국 주파수 추가 필요.</li>
   <li><strong>Sync-aligned Forney 디인터리버</strong>: 0x47 phase 정렬을 deinterleaver
     BEFORE 에 해야 함.  K8B 캡처에서 0% → 87.3% RS 성공률.</li>
   <li><strong>9-byte SL packet header</strong>: 한국 운용사의 SLConfigDescriptor 프로파일

@@ -298,9 +298,10 @@ and broadcast-data services.  Three layers stack on top of
 each other:
 
 \begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{RF raster.}  Rather than the ETSI 1.712\,MHz
-      Band~III raster, Korean operators divide each 6\,MHz
-      analogue TV channel into three 1.728\,MHz DMB blocks
+\item \textbf{RF raster.}  Rather than the European Band~III plan
+      (four blocks per 7\,MHz TV channel, 1.712\,MHz apart), Korean
+      operators place three 1.536\,MHz-wide DMB blocks in each
+      6\,MHz analogue TV channel, with centres 1.728\,MHz apart
       (the \texttt{K}$nn$\{A,B,C\} convention used in
       Table~\ref{tab:k-block}).  This reused the existing
       Korean TV channel plan, simplified per-broadcaster
@@ -361,8 +362,10 @@ Figure~\ref{fig:pipeline} summarises the chain.  We take captures with
 an Airspy~Mini SDR at 3\,MSPS or 6\,MSPS, tuned to one of the Korean
 K-block centre frequencies listed in Table~\ref{tab:k-block}.
 The 12-channel K-block raster spaces VHF Band~III differently from the
-ETSI standard~\cite{etsi300401} (1.728\,MHz steps obtained by dividing
-each 6\,MHz analogue TV channel into three equal sub-channels A/B/C),
+European channel plan: each 6\,MHz analogue TV channel carries three
+blocks A/B/C whose centres lie at $f_{\mathrm{low}} + 1.280 +
+(n-1)\times 1.728$\,MHz for $n = 1, 2, 3$, where $f_{\mathrm{low}}$ is
+the lower edge of the TV channel,
 so the band-handler table inside \texttt{eti-cmdline} must be patched
 to add the \texttt{K}-prefixed entries before any Korean capture
 will tune correctly.

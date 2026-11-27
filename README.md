@@ -175,8 +175,10 @@ python tools/gain_sweep.py --channel K12C         # R820T2 L/M/V 게인 매트�
 | K12B | 207.008 MHz | U-KBS  |
 | K12C | 208.736 MHz | SBS u  |
 
-ETSI 표준 채널은 1.712 MHz 간격이지만, 한국은 6 MHz TV 채널을
-1.728 MHz 간격으로 3등분(A/B/C)하여 다른 frequency raster 사용.
+유럽은 7 MHz TV 채널 하나에 블록 네 개를 1.712 MHz 간격으로 두지만,
+한국은 6 MHz TV 채널 하나에 블록 세 개(A/B/C)를 1.728 MHz 간격으로 둔다.
+블록 중심 주파수는 `TV 채널 하단 + 1.280 + (n − 1) × 1.728 MHz` (n = 1, 2, 3)이고,
+블록 하나의 신호 폭은 유럽과 같은 1.536 MHz다.
 
 ### 전국 T-DMB 송신소 지도
 

@@ -256,9 +256,10 @@ Git~LFS에서 ETI를 받아 노트북 한 대에서 Section~\ref{sec:rs}--%
 역사적 산물이다.  세 개의 층이 위로 쌓여 있다.
 
 \begin{enumerate}[leftmargin=*,nosep]
-\item \textbf{RF 래스터.}  ETSI의 1.712\,MHz Band~III 래스터가
-       아니라, 한국 운용사는 6\,MHz 아날로그 TV 채널을 각각
-       1.728\,MHz DMB 블록 세 개로 분할한다 (표~\ref{tab:k-block}에
+\item \textbf{RF 래스터.}  유럽의 Band~III 배치(7\,MHz TV 채널당
+       블록 네 개, 1.712\,MHz 간격)와 달리, 한국 운용사는 6\,MHz
+       아날로그 TV 채널 하나에 폭 1.536\,MHz의 DMB 블록 세 개를
+       중심 간격 1.728\,MHz로 배치한다 (표~\ref{tab:k-block}에
        사용된 \texttt{K}$nn$\{A,B,C\} 표기).  이는 기존 한국
        TV 채널 계획을 그대로 재사용하고, 사업자별 멀티플렉스
        배분을 단순화하며, 간섭 계획을 다루기 쉽게 만들었다 ---
@@ -309,9 +310,11 @@ MSC 스트림 모드의 ``MPEG-2 TS가 MPEG-4 SL을 캡슐화하는'' 동일한 
 
 그림~\ref{fig:pipeline}이 전체 체인의 구조이다.  Airspy~Mini SDR을 사용하여
 표~\ref{tab:k-block}에 정리된 한국 K-블록 중심 주파수 중 하나로 튜닝하여
-3\,MSPS 또는 6\,MSPS로 캡처한다.  12채널 K-블록 래스터는 ETSI
-표준~\cite{etsi300401}과 달리 VHF Band~III를 1.728\,MHz 간격으로 분할한다
-(6\,MHz 아날로그 TV 채널을 A/B/C 세 등분).  따라서 한국 캡처가 가능하려면
+3\,MSPS 또는 6\,MSPS로 캡처한다.  12채널 K-블록 래스터는 유럽의
+채널 배치와 다르다.  6\,MHz 아날로그 TV 채널 하나에 블록 A/B/C 세 개가
+들어가고, 블록 중심은 TV 채널 하단 주파수 $f_{\mathrm{low}}$에 대해
+$f_{\mathrm{low}} + 1.280 + (n-1)\times 1.728$\,MHz ($n = 1, 2, 3$)에
+놓인다.  따라서 한국 캡처가 가능하려면
 \texttt{eti-cmdline} 내부의 band-handler 표에 \texttt{K} 접두 항목을
 사전 추가해 두어야 한다.
 
